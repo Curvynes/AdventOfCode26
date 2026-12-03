@@ -37,29 +37,29 @@ func matrixBuilder(data []uint8) [][]uint8 {
 }
 
 func squareChecker(matrix [][]uint8) int {
-    if len(matrix) == 0 {
-        return 0
-    }
+	if len(matrix) == 0 {
+		return 0
+	}
 
-    height := len(matrix)
-    width := len(matrix[0])
-    count := 0
+	height := len(matrix)
+	width := len(matrix[0])
+	count := 0
 
-    for row := 0; row < height; row++ {
-        for col := 0; col < width; col++ {
-            if matrix[row][col] != '#' {
-                continue
-            }
+	for row := 0; row < height; row++ {
+		for col := 0; col < width; col++ {
+			if matrix[row][col] != '#' {
+				continue
+			}
 
-            for side := 1; row+side < height && col+side < width; side++ {
-                if matrix[row][col+side] == '#' && matrix[row+side][col] == '#' && matrix[row+side][col+side] == '#' {
-                	count++
-                }
-            }
-        }
-    }
+			for side := 1; row+side < height && col+side < width; side++ {
+				if matrix[row][col+side] == '#' && matrix[row+side][col] == '#' && matrix[row+side][col+side] == '#' {
+					count++
+				}
+			}
+		}
+	}
 
-    return count
+	return count
 }
 
 func main() {
