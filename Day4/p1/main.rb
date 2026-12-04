@@ -1,31 +1,37 @@
 
 def main
     def barcodeReader(barcode)
-        n = barcode.length
+        bytes = barcode.bytes
+        n = bytes.length
+        period = 1
 
-        for p in 1..n
-            pattern = [nil] * p
-            valid = true
+        while period <= n
+            pattern = Array.new(period, -1)
+            index = 0
 
-            barcode.each_char.with_index do |color, i|
-                next if color == "?"
+            while index < n
+                color = bytes[index]
 
-                position = i % p
+                if color != 63
+                    position = index % period
+                    previous = pattern[position]
 
-                if pattern[position].nil?
-                    pattern[position] = color
-                elsif pattern[position] != color
-                    valid = false
-                    break
+                    if previous == -1
+                        pattern[position] = color
+                    elsif previous != color
+                        break
+                    end
                 end
+
+                index += 1
             end
 
-            if valid
-                return p
-            end
+            return period if index == n
+
+            period += 1
         end
 
-        return n
+        n
     end
 
     def fileReader(fileName)
