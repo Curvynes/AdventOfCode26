@@ -31,7 +31,6 @@ HAI 1.4
             LINE R ""
         OIC
       MEBBE BOTH SAEM CH AN ":(0D)"
-        BTW ignore CR
       NO WAI
         LINE R SMOOSH LINE AN CH MKAY
     OIC
